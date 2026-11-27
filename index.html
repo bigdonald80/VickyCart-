@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VickyCart - Online Shopping</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fa;color:#222}
+
+header{background:#176b45;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+
+header h1{margin:0;font-size:26px}
+
+.cart{background:white;color:#176b45;padding:10px 15px;border-radius:8px;font-weight:bold}
+
+.hero{text-align:center;padding:55px 15px;background:#e2f3e9}
+
+.hero h2{font-size:32px;margin:0 0 12px}
+
+.hero p{color:#555}
+
+main{padding:25px 5%}
+
+h2.section{margin-bottom:20px}
+
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+
+.product{background:white;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+
+.product .emoji{font-size:65px;text-align:center;background:#f0f3f1;border-radius:10px;padding:15px}
+
+.product h3{font-size:16px}
+
+.price{color:#176b45;font-weight:bold}
+
+button{border:0;background:#176b45;color:white;padding:11px;border-radius:7px;cursor:pointer;width:100%}
+
+#cart-items{background:white;padding:15px;border-radius:10px;margin-top:20px}
+
+footer{text-align:center;background:#183d2e;color:white;padding:25px;margin-top:35px}
+
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🛍️ VickyCart</h1>
+
+<div class="cart">Cart: <span id="count">0</span></div>
+
+</header>
+
+<section class="hero">
+
+<h2>Welcome to VickyCart!</h2>
+
+<p>Shop smart. Shop easy. Get more for less.</p>
+
+</section>
+
+<main>
+
+<h2 class="section">Our Products</h2>
+
+<div class="products" id="products"></div>
+
+<section id="cart-items">
+
+<h2>Your Shopping Cart</h2>
+
+<div id="items">Your cart is empty.</div>
+
+<h3 id="total">Total: ₦0</h3>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>© 2026 VickyCart. All rights reserved.</p>
+
+<p>Thank you for shopping with us!</p>
+
+</footer>
+
+<script>
+
+const products=[
+
+{name:"Smart Watch",price:25000,emoji:"⌚"},
+
+{name:"Headphones",price:18000,emoji:"🎧"},
+
+{name:"Sneakers",price:35000,emoji:"👟"},
+
+{name:"Backpack",price:22000,emoji:"🎒"}
+
+];
+
+let cart=[];
+
+document.getElementById("products").innerHTML=
+
+products.map((p,i)=>`
+
+<div class="product">
+
+<div class="emoji">${p.emoji}</div>
+
+<h3>${p.name}</h3>
+
+<p class="price">₦${p.price.toLocaleString()}</p>
+
+<button onclick="addToCart(${i})">Add to Cart</button>
+
+</div>`).join("");
+
+function addToCart(i){
+
+cart.push(products[i]);
+
+renderCart();
+
+}
+
+function renderCart(){
+
+document.getElementById("count").textContent=cart.length;
+
+document.getElementById("items").innerHTML=
+
+cart.length?cart.map(p=>`<p>${p.name} - ₦${p.price.toLocaleString()}</p>`).join(""):"Your cart is empty.";
+
+let total=cart.reduce((sum,p)=>sum+p.price,0);
+
+document.getElementById("total").textContent="Total: ₦"+total.toLocaleString();
+
+}
+
+</script>
+
+</body>
+
+</html>
